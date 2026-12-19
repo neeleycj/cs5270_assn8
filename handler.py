@@ -19,6 +19,7 @@ def lambda_handler(event, context):
         }
     queue_url = os.environ["QUEUE_URL"]
     event_body = event.get("body")
+
     try:
         request = parse_and_validate(json.loads(event_body))
     except ValueError as e:
@@ -27,6 +28,7 @@ def lambda_handler(event, context):
             'statusCode': 400,
             'body': json.dumps(f'Bad request: {str(e)}')
         }
+    
     try:
         response = queue_widget_request(request, sqs_client, queue_url)
         logger.info(f"Successfully queued widget request: {response['MessageId']}")

@@ -5,9 +5,8 @@ import boto3
 import os
 
 def test_lambda_handler_returns_400():
-    # Test with invalid event body (missing required fields)
     invalid_event = {
-        "body": '{"type": "create", "requestId": "123", "widgetId": "123"}'  # Missing 'owner'
+        "body": '{"type": "create", "requestId": "123", "widgetId": "123"}'
     }
     response = handler.lambda_handler(invalid_event, context=None)
     assert response['statusCode'] == 400
