@@ -29,13 +29,17 @@ def lambda_handler(event, context):
         }
     try:
         response = queue_widget_request(request, sqs_client, queue_url)
-        logger.info(f"Successfully queued widget request: {response}")
+        logger.info(f"Successfully queued widget request: {response['MessageId']}")
         return {
             'statusCode': 200,
-            'body': json.dumps(
-                requestId=request.get("requestId"),
-                messageId=request.get("messageId"),
-            )
+            'headers': {
+                'Content-Type': 'application/json'
+            },
+            'body': json.dumps({
+                'message': 'Widget request queued',
+                'requestId': request["requestId"],
+                'messageId': response['MessageId']
+            })
         }
     except Exception as e:
         logger.error(f"Error queuing widget request: {str(e)}")
