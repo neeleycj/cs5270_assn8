@@ -1,0 +1,7 @@
+{
+    "httpMethod": "POST",
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"type\": \"update\", \"requestId\": \"124\", \"widgetId\": \"123\", \"owner\": \"owner\", \"label\": \"label\", \"description\": \"description\"}"
+}
